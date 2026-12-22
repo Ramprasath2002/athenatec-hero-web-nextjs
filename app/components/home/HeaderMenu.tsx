@@ -131,10 +131,10 @@ export default function HeaderMenu({
 
       <Link
         href={internalHref("/faborchestrator")}
-        className={`relative whitespace-nowrap px-2 min-[1180px]:px-3 py-2 rounded-lg text-[13px] min-[1180px]:text-[14.5px] font-medium transition-colors duration-150 after:absolute after:bottom-1 after:left-2 after:right-2 after:h-[2px] after:rounded-full after:bg-[#17ace4] after:scale-x-0 after:origin-left after:transition-transform after:duration-200 hover:after:scale-x-100 ${
+        className={`relative whitespace-nowrap px-2 min-[1180px]:px-3 py-2 rounded-lg text-[13px] min-[1180px]:text-[14.5px] font-semibold transition-colors duration-150 after:absolute after:bottom-1 after:left-2 after:right-2 after:h-[2px] after:rounded-full after:bg-[#17ace4] after:scale-x-0 after:origin-left after:transition-transform after:duration-200 hover:after:scale-x-100 ${
           transparent
             ? "text-white/90 hover:text-white hover:bg-white/10"
-            : "text-gray-700 hover:text-[#1c4584] hover:bg-[#1c4584]/5"
+            : "text-[#15356e] hover:text-[#1c4584] hover:bg-[#1c4584]/8"
         }`}
       >
         FabOrchestrator AI
@@ -192,15 +192,15 @@ function DesktopDropdownWrapper({
     <div className="relative" onMouseEnter={onEnter} onMouseLeave={onLeave}>
       <button
         className={[
-          "flex items-center gap-1.5 whitespace-nowrap px-2 min-[1180px]:px-3 py-2 rounded-lg text-[13px] min-[1180px]:text-[14.5px] font-medium",
+          "flex items-center gap-1.5 whitespace-nowrap px-2 min-[1180px]:px-3 py-2 rounded-lg text-[13px] min-[1180px]:text-[14.5px] font-semibold",
           "transition-colors duration-150",
           transparent
             ? isOpen
               ? "text-white bg-white/15"
               : "text-white/90 hover:text-white hover:bg-white/10"
             : isOpen
-              ? "text-[#1c4584] bg-[#1c4584]/6"
-              : "text-gray-700 hover:text-[#1c4584] hover:bg-[#1c4584]/5",
+              ? "text-[#1c4584] bg-[#1c4584]/8"
+              : "text-[#15356e] hover:text-[#1c4584] hover:bg-[#1c4584]/8",
         ].join(" ")}
       >
         {compactLabel && compactLabel !== label ? (

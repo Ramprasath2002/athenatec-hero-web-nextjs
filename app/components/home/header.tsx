@@ -2,46 +2,25 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import HeaderMenu from "./HeaderMenu";
 import Image from "next/image";
 import { internalHref } from "@/lib/seo";
 
 export default function Header() {
-  const pathname = usePathname();
-  const isHomePage = pathname === "/";
-
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolledPastHero, setScrolledPastHero] = useState(!isHomePage);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const updateHeaderState = () => {
-      const y = window.scrollY;
-      setScrolled(y > 8);
-
-      if (!isHomePage) {
-        setScrolledPastHero(true);
-        return;
-      }
-
-      const heroEl = document.getElementById("hero-section");
-      if (heroEl) {
-        const rect = heroEl.getBoundingClientRect();
-        setScrolledPastHero(rect.bottom <= 76);
-      } else {
-        setScrolledPastHero(y > window.innerHeight - 76);
-      }
+      setScrolled(window.scrollY > 8);
     };
 
     updateHeaderState();
     window.addEventListener("scroll", updateHeaderState, { passive: true });
-    window.addEventListener("resize", updateHeaderState, { passive: true });
     return () => {
       window.removeEventListener("scroll", updateHeaderState);
-      window.removeEventListener("resize", updateHeaderState);
     };
-  }, [isHomePage]);
+  }, []);
 
   useEffect(() => {
     const isDesktop = () => window.innerWidth >= 900;
@@ -57,77 +36,50 @@ export default function Header() {
   }, [mobileOpen]);
 
   const closeMobile = () => setMobileOpen(false);
-  const isTransparent = isHomePage && !scrolledPastHero && !mobileOpen;
 
   return (
     <header
       className={[
-        "fixed top-0 z-50 w-full transition-all duration-300",
-        isTransparent
-          ? "bg-gradient-to-b from-[#040a18]/80 via-[#040a18]/45 to-transparent"
-          : scrolled
-            ? "bg-white shadow-[0_2px_20px_rgba(28,69,132,0.10)] border-b border-gray-100"
-            : "bg-white shadow-sm",
+        "fixed top-0 z-50 w-full bg-white border-b border-[#d5e5f2] transition-all duration-300",
+        scrolled
+          ? "shadow-[0_8px_30px_rgba(21,53,110,0.15)]"
+          : "shadow-[0_4px_20px_rgba(21,53,110,0.10)]",
       ].join(" ")}
     >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="h-[3px] w-full bg-gradient-to-r from-[#1c4584] via-[#17ace4] to-[#1c4584]" />
+      <div className="mx-auto flex h-[69px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center">
           <div className="relative h-11 w-[210px] sm:h-12 sm:w-[235px] min-[1180px]:h-14 min-[1180px]:w-[280px]">
-            <Image
-              src="/assets/logo/footer-logo.webp"
-              alt="Athena Technology Solutions"
-              fill
-              sizes="(max-width: 899px) 210px, (max-width: 1179px) 235px, 280px"
-              className={`object-contain object-left p-1.5 sm:p-2 transition-opacity duration-300 ${
-                isTransparent ? "opacity-100" : "opacity-0 pointer-events-none"
-              }`}
-              priority
-              quality={90}
-            />
             <Image
               src="/assets/logo/Athenatec-Logo.png"
               alt="Athena Technology Solutions"
               fill
               sizes="(max-width: 899px) 210px, (max-width: 1179px) 235px, 280px"
-              className={`object-contain object-left transition-opacity duration-300 ${
-                isTransparent ? "opacity-0 pointer-events-none" : "opacity-100"
-              }`}
+              className="object-contain object-left"
               priority
               quality={90}
             />
           </div>
         </Link>
 
-        <nav
-          className={`hidden min-[900px]:flex items-center gap-0 min-[1180px]:gap-1 text-[13px] min-[1180px]:text-[14.5px] font-medium transition-colors duration-300 ${
-            isTransparent ? "text-white/90" : "text-gray-700"
-          }`}
-        >
-          <NavLink href="/about" transparent={isTransparent}>
-            About
-          </NavLink>
-          <NavLink href="/accelerators" transparent={isTransparent}>
+        <nav className="hidden min-[900px]:flex items-center gap-0 min-[1180px]:gap-1 text-[13px] min-[1180px]:text-[14.5px] font-semibold text-[#15356e] transition-colors duration-300">
+          <NavLink href="/about">About</NavLink>
+          <NavLink href="/accelerators">
             <span className="min-[1180px]:hidden">Accelerators</span>
             <span className="hidden min-[1180px]:inline">
               Athena Accelerators
             </span>
           </NavLink>
 
-          <HeaderMenu variant="desktop" transparent={isTransparent} />
+          <HeaderMenu variant="desktop" />
 
-          <NavLink href="/careers" transparent={isTransparent}>
-            Career
-          </NavLink>
+          <NavLink href="/careers">Career</NavLink>
 
-          <RegionToggle transparent={isTransparent} />
+          <RegionToggle />
 
           <Link
             href={internalHref("/contact")}
-            className={`ml-2 min-[1180px]:ml-3 inline-flex items-center whitespace-nowrap rounded-lg px-3.5 min-[1180px]:px-5 py-2.5 text-[13px] min-[1180px]:text-sm font-semibold transition-all duration-200 ${
-              isTransparent
-                ? "bg-[#17ace4] text-white shadow-[0_4px_16px_rgba(23,172,228,0.35)] hover:bg-white hover:text-[#0b1930]"
-                : "bg-[#1c4584] text-white hover:bg-[#17ace4] hover:shadow-[0_4px_14px_rgba(23,172,228,0.4)]"
-            }`}
+            className="ml-2 min-[1180px]:ml-3 inline-flex items-center whitespace-nowrap rounded-lg bg-[#1c4584] px-3.5 min-[1180px]:px-5 py-2.5 text-[13px] min-[1180px]:text-sm font-semibold text-white transition-all duration-200 hover:bg-[#17ace4] hover:shadow-[0_4px_14px_rgba(23,172,228,0.4)]"
           >
             <span className="min-[1180px]:hidden">Contact</span>
             <span className="hidden min-[1180px]:inline">Contact Us</span>
@@ -138,24 +90,22 @@ export default function Header() {
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((v) => !v)}
-          className={`relative z-50 flex h-9 w-9 flex-col items-center justify-center rounded-lg min-[900px]:hidden transition-colors ${
-            isTransparent ? "hover:bg-white/10" : "hover:bg-gray-100"
-          }`}
+          className="relative z-50 flex h-9 w-9 flex-col items-center justify-center rounded-lg min-[900px]:hidden transition-colors hover:bg-[#1c4584]/8"
         >
           <span
-            className={`absolute h-[2.5px] w-[22px] rounded-full transition-all duration-300 ease-[cubic-bezier(.23,1,.32,1)] ${
-              isTransparent ? "bg-white" : "bg-gray-800"
-            } ${mobileOpen ? "rotate-45 translate-y-0" : "-translate-y-[6px]"}`}
+            className={`absolute h-[2.5px] w-[22px] rounded-full bg-[#15356e] transition-all duration-300 ease-[cubic-bezier(.23,1,.32,1)] ${
+              mobileOpen ? "rotate-45 translate-y-0" : "-translate-y-[6px]"
+            }`}
           />
           <span
-            className={`absolute h-[2.5px] w-[22px] rounded-full transition-all duration-300 ease-[cubic-bezier(.23,1,.32,1)] ${
-              isTransparent ? "bg-white" : "bg-gray-800"
-            } ${mobileOpen ? "opacity-0 scale-x-0" : "opacity-100"}`}
+            className={`absolute h-[2.5px] w-[22px] rounded-full bg-[#15356e] transition-all duration-300 ease-[cubic-bezier(.23,1,.32,1)] ${
+              mobileOpen ? "opacity-0 scale-x-0" : "opacity-100"
+            }`}
           />
           <span
-            className={`absolute h-[2.5px] w-[22px] rounded-full transition-all duration-300 ease-[cubic-bezier(.23,1,.32,1)] ${
-              isTransparent ? "bg-white" : "bg-gray-800"
-            } ${mobileOpen ? "-rotate-45 translate-y-0" : "translate-y-[6px]"}`}
+            className={`absolute h-[2.5px] w-[22px] rounded-full bg-[#15356e] transition-all duration-300 ease-[cubic-bezier(.23,1,.32,1)] ${
+              mobileOpen ? "-rotate-45 translate-y-0" : "translate-y-[6px]"
+            }`}
           />
         </button>
       </div>
@@ -224,12 +174,8 @@ function RegionToggle({
       role="group"
       aria-label="Region site switcher"
       className={[
-        "inline-flex items-center rounded-full p-0.5 text-xs font-semibold transition-colors duration-200",
-        mobile ? "w-full justify-center border border-gray-200 bg-gray-100 p-1" : "ml-1.5 min-[1180px]:ml-2",
-        !mobile &&
-          (transparent
-            ? "border border-white/25 bg-white/10 backdrop-blur-md"
-            : "border border-gray-200 bg-gray-100"),
+        "inline-flex items-center rounded-full border border-[#c7daea] bg-[#eef5fb] p-0.5 text-xs font-semibold transition-colors duration-200",
+        mobile ? "w-full justify-center p-1" : "ml-1.5 min-[1180px]:ml-2",
       ].join(" ")}
     >
       <Link
@@ -237,11 +183,8 @@ function RegionToggle({
         onClick={onNavigate}
         aria-current="page"
         className={[
-          "whitespace-nowrap rounded-full px-2.5 py-1.5 transition-all duration-200",
+          "whitespace-nowrap rounded-full bg-[#1c4584] px-2.5 py-1.5 text-white shadow-sm transition-all duration-200",
           mobile ? "flex-1 text-center text-[13px] py-2" : "",
-          transparent && !mobile
-            ? "bg-[#17ace4] text-white shadow-sm"
-            : "bg-[#1c4584] text-white shadow-sm",
         ].join(" ")}
       >
         USA
@@ -250,12 +193,8 @@ function RegionToggle({
         href={europeUrl}
         onClick={onNavigate}
         className={[
-          "whitespace-nowrap rounded-full px-2.5 py-1.5 transition-all duration-200",
-          mobile ? "flex-1 text-center text-[13px] py-2 text-gray-700 hover:text-[#1c4584]" : "",
-          !mobile &&
-            (transparent
-              ? "text-white/85 hover:text-white"
-              : "text-gray-600 hover:text-[#1c4584]"),
+          "whitespace-nowrap rounded-full px-2.5 py-1.5 text-[#15356e] transition-all duration-200 hover:text-[#17ace4]",
+          mobile ? "flex-1 text-center text-[13px] py-2" : "",
         ].join(" ")}
       >
         Europe
@@ -277,7 +216,7 @@ function NavLink({
 }) {
   const colorClasses = transparent
     ? "text-white/90 hover:text-white hover:bg-white/10"
-    : "text-gray-700 hover:text-[#1c4584] hover:bg-[#1c4584]/5";
+    : "text-[#15356e] hover:text-[#1c4584] hover:bg-[#1c4584]/8";
 
   const classes = `relative whitespace-nowrap px-2 min-[1180px]:px-3 py-2 rounded-lg transition-colors duration-150
                  ${colorClasses}

@@ -12,7 +12,7 @@ export default function HeroSlide({ slide, isActive }: HeroSlideProps) {
   return (
     <div className="relative flex h-[100vh] w-full items-center pb-36 sm:pb-40 md:pb-44">
 
-     <div className="absolute inset-0 bg-black/35 md:bg-gradient-to-r md:from-black/45 md:via-black/15 md:to-transparent">
+     <div className="absolute inset-0 bg-[#15356e]/80 md:bg-gradient-to-r md:from-[#15356e]/90 md:via-[#15356e]/40 md:to-transparent">
 
         {slide.media.type === "video" ? (
           <video
@@ -34,7 +34,7 @@ export default function HeroSlide({ slide, isActive }: HeroSlideProps) {
         )}
 
    
-        <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/30 to-transparent md:from-black/60 md:via-black/25 md:to-transparent" />
+        <div className="absolute inset-0 md:bg-gradient-to-r md:from-[#15356e]/95 md:via-[#15356e]/70 md:to-transparent" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
