@@ -3,6 +3,7 @@ import "./siemens.scss";
 import ScrollReveal from "@/app/components/ScrollReveal";
 import CTASection from "@/app/components/CTASection";
 import HeroSection from "@/app/components/HeroSection";
+import AcceleratorPortfolioSection from "@/app/components/AcceleratorPortfolioSection";
 import SiemensEnterpriseSections from "./SiemensEnterpriseSections";
 import CaseStudiesSection from "@/app/components/CaseStudiesSection";
 import GallerySection from "@/app/components/events/GallerySection";
@@ -408,6 +409,7 @@ export default function SiemensOpcenter() {
           </div>
         </div>
       </section>
+      <AcceleratorPortfolioSection />
       <SiemensEnterpriseSections />
       {/* <section className="siemens-analytics">
         <div className="container">

@@ -51,13 +51,6 @@ const slides: HeroSlide[] = [
     link: "/siemens-opcenter-mes",
     image: "/assets/images/siemencealliance01.webp",
   },
-  {
-    title: "Expertise in MES, PLM, ERP & More",
-    desc: "Specialized in MES, PLM, ERP, CMMS, and smart factory analytics.",
-    cta: "Explore MES consulting services",
-    link: "/solutions/mes",
-    image: "/assets/images/mlsandpls.webp",
-  },
   // {
   //   title: "Athena Announces Strategic Authorised Reseller Partnership with twinzo",
   //   desc: "Strengthening smart manufacturing visibility and operational intelligence through Twinzo's digital twin platform.",
@@ -87,6 +80,13 @@ const slides: HeroSlide[] = [
     cta: "FabOrchestrator AI",
     link: "/faborchestrator",
     image: "/assets/images/Faborchestratorai-banner.webp",
+  },
+  {
+    title: "Expertise in MES, PLM, ERP & More",
+    desc: "Specialized in MES, PLM, ERP, CMMS, and smart factory analytics.",
+    cta: "Explore MES consulting services",
+    link: "/solutions/mes",
+    image: "/assets/images/mlsandpls.webp",
   },
   {
     title: "About Us",
