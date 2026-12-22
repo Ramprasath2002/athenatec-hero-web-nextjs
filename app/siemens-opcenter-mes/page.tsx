@@ -305,6 +305,8 @@ export default function SiemensOpcenter() {
         image="/assets/images/siemencealliance02.webp"
         buttonText="Discuss a Siemens Opcenter MES project"
         buttonLink="/contact"
+        sectionClassName="mt-[72px] !min-h-[360px] sm:!min-h-[420px] lg:!min-h-[460px] bg-[#020a24]"
+        imageClassName="object-cover object-right md:object-center"
       />
  <section className="partner-section">
         <div className="container">
@@ -409,7 +411,7 @@ export default function SiemensOpcenter() {
           </div>
         </div>
       </section>
-      <AcceleratorPortfolioSection />
+      <AcceleratorPortfolioSection title="Athena's Purpose Built Accelerators that compliments with Siemens Opcenter" />
       <SiemensEnterpriseSections />
       {/* <section className="siemens-analytics">
         <div className="container">

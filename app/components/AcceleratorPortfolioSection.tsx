@@ -51,13 +51,15 @@ const shopFloorBenefits = [
   "Minimize cable clutter",
 ];
 
-export default function AcceleratorPortfolioSection() {
+export default function AcceleratorPortfolioSection({
+  title = "Athena Purpose Built Manufacturing Accelerators",
+}: {
+  title?: string;
+}) {
   return (
     <section className="accelerator-portfolio" id="accelerator-portfolio">
       <div className="container">
-        <h2 className="section-title">
-          Athena Purpose Built Manufacturing Accelerators
-        </h2>
+        <h2 className="section-title">{title}</h2>
 
         <div className="portfolio-group">
           <h3 className="group-title">

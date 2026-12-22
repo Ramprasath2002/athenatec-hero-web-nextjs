@@ -14,6 +14,7 @@ const PORTUGAL_SLIDE_INTERVAL_MS = 13000;
 type HeroSlide = {
   id?: string;
   title: string;
+  subtitle?: string;
   desc?: string;
   cta: string;
   link?: string;
@@ -75,8 +76,9 @@ const slides: HeroSlide[] = [
     image: "/assets/images/AMA.webp",
   },
   {
-    title: "Athena Unveils Faborchestrator",
-    desc: "The manufacturing industry's first Agentic AI Foundry designed to eliminate operational inefficiencies and unlock unprecedented productivity. Stop chasing data across disconnected systems and start commanding your factory with intelligent AI agents that work alongside your team.",
+    title: "FabOrchestrator.AI",
+    subtitle: "A Smarter Way to Implement. A Faster Way to Upgrade.",
+    desc: "Harness the power of AI to streamline MES implementations and upgrades, reduce complexity and accelerate your journey towards smarter manufacturing.",
     cta: "FabOrchestrator AI",
     link: "/faborchestrator",
     image: "/assets/images/Faborchestratorai-banner.webp",
@@ -270,6 +272,12 @@ export default function HeroCarousel() {
           <div className={contentShellClassName}>
             <h1 className={titleClassName}>{renderSlideTitle(activeSlide)}</h1>
 
+            {activeSlide.subtitle && (
+              <p className="mb-2 text-lg font-bold tracking-wide text-white sm:mb-3 sm:text-xl md:text-2xl">
+                {activeSlide.subtitle}
+              </p>
+            )}
+
             {renderSlideDescription(activeSlide)}
 
             {activeSlide.link ? (
@@ -340,8 +348,8 @@ function renderSlideTitle(slide: HeroSlide) {
     );
   }
 
-  return slide.title.split(/(Faborchestrator)/gi).map((part, i) =>
-    part.toLowerCase() === "faborchestrator" ? (
+  return slide.title.split(/(Faborchestrator(?:\.AI)?)/gi).map((part, i) =>
+    part.toLowerCase().startsWith("faborchestrator") ? (
       <span key={i} style={{ color: "#f5c718" }}>
         {part}
       </span>

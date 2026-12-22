@@ -11,6 +11,8 @@ type HeroSectionProps = {
   secondaryButtonText?: string;
   secondaryButtonLink?: string;
   align?: "center" | "left";
+  imageClassName?: string;
+  sectionClassName?: string;
 };
 
 export default function HeroSection({
@@ -22,11 +24,15 @@ export default function HeroSection({
   secondaryButtonText,
   secondaryButtonLink,
   align = "center",
+  imageClassName = "object-cover",
+  sectionClassName = "",
 }: HeroSectionProps) {
   const isLeft = align === "left";
 
   return (
-    <section className="relative flex min-h-[56vh] w-full items-center overflow-hidden text-white sm:min-h-[70vh]">
+    <section
+      className={`relative flex min-h-[56vh] w-full items-center overflow-hidden text-white sm:min-h-[70vh] ${sectionClassName}`}
+    >
       {image ? (
         <Image
           src={image}
@@ -34,7 +40,7 @@ export default function HeroSection({
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          className={imageClassName}
         />
       ) : (
         <div
