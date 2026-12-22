@@ -23,7 +23,7 @@ const resourceLinks = [
   { label: "Blog", href: "/blog" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Webinars", href: "/webinars" },
-  { label: "News Room", href: "/newsroom" },
+  // { label: "News Room", href: "/newsroom" },
 ];
   
 const itemCls =

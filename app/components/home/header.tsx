@@ -167,6 +167,7 @@ function RegionToggle({
   mobile?: boolean;
   onNavigate?: () => void;
 }) {
+  const usaUrl = "https://athenatec-hero-web-nextjs.vercel.app/";
   const europeUrl = "https://athenatec-cmf-web-nextjs.vercel.app/";
 
   return (
@@ -178,8 +179,8 @@ function RegionToggle({
         mobile ? "w-full justify-center p-1" : "ml-1.5 min-[1180px]:ml-2",
       ].join(" ")}
     >
-      <Link
-        href="/"
+      <a
+        href={usaUrl}
         onClick={onNavigate}
         aria-current="page"
         className={[
@@ -188,7 +189,7 @@ function RegionToggle({
         ].join(" ")}
       >
         USA
-      </Link>
+      </a>
       <a
         href={europeUrl}
         onClick={onNavigate}
