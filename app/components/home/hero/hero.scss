@@ -150,43 +150,15 @@
 }
 
 .hero-carousel__scrim {
-  background: linear-gradient(180deg,
-      rgba(255, 255, 255, 0.08) 0%,
-      rgba(7, 18, 48, 0.18) 100%);
+  background: transparent;
 }
 
 .hero-carousel__scrim::before {
-  content: "";
-  position: absolute;
-  inset: -8% auto -8% -12%;
-  width: min(78vw, 1080px);
-  background: linear-gradient(96deg,
-      rgba(2, 7, 33, 0.98) 6%,
-      var(--hero-overlay-deep) 24%,
-      rgba(6, 18, 58, 0.84) 42%,
-      rgba(8, 29, 79, 0.56) 58%,
-      rgba(8, 29, 79, 0.24) 70%,
-      rgba(8, 29, 79, 0.08) 79%,
-      rgba(8, 29, 79, 0) 88%);
-  filter: blur(14px);
-  opacity: 0.98;
-  transform: skewX(-14deg);
-  transform-origin: left center;
-  pointer-events: none;
+  display: none;
 }
 
 .hero-carousel__scrim::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 76% 24%,
-      rgba(255, 255, 255, 0.18) 0%,
-      rgba(255, 255, 255, 0) 24%),
-    radial-gradient(circle at 30% 72%,
-      rgba(23, 172, 228, 0.18) 0%,
-      rgba(23, 172, 228, 0) 30%);
-  pointer-events: none;
+  display: none;
 }
 
 .hero-carousel--siemens-live .hero-carousel__scrim::before {
@@ -216,11 +188,26 @@
 
 .hero-carousel__content-shell {
   position: relative;
+  isolation: isolate;
   color: #fff;
   width: 100%;
   min-width: 0;
-  max-width: min(100%, 650px);
+  max-width: min(100%, 620px);
   padding-inline-end: clamp(1rem, 0.8rem + 0.45vw, 1.3rem);
+}
+
+.hero-carousel__content-shell::before {
+  content: "";
+  position: absolute;
+  inset: -2.2rem -3.5rem -2.2rem -2.5rem;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 78% 72% at 42% 50%,
+    rgba(2, 12, 36, 0.58) 0%,
+    rgba(2, 12, 36, 0.34) 46%,
+    rgba(2, 12, 36, 0) 76%
+  );
+  pointer-events: none;
 }
 
 .hero-carousel__content-shell--wide {
@@ -243,8 +230,9 @@
   font-size: 41px;
   line-height: 43px;
   letter-spacing: 0;
+  color: #f5c718;
   text-wrap: balance;
-  text-shadow: 0 12px 30px rgba(3, 14, 38, 0.42);
+  text-shadow: 0 2px 12px rgba(2, 10, 36, 0.35);
 }
 
 .hero-carousel__title--long {
@@ -314,8 +302,8 @@
   font-family: "OutfitMedium", sans-serif;
   font-size: clamp(1rem, 0.88rem + 0.42vw, 1.3rem);
   line-height: 1.62;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 8px 20px rgba(3, 14, 38, 0.34);
+  color: #bae6fd;
+  text-shadow: 0 2px 10px rgba(2, 10, 36, 0.3);
 }
 
 .hero-carousel__desc--siemens {

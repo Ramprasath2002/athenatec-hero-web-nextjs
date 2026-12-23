@@ -13,9 +13,9 @@ type Props = {
 
 const otherSolutionLinks = [
   { label: "Oracle On-Prem +", href: "/solutions/oracle-on-prem" },
-  { label: "Oracle Cloud",     href: "/solutions/oracle-cloud" },   
-  { label: "PLM",              href: "/solutions/plm" },             
-  { label: "Cyber Security",   href: "/solutions/cyber-security-service" },
+  { label: "Oracle Cloud", href: "/solutions/oracle-cloud" },
+  { label: "PLM", href: "/solutions/plm" },
+  { label: "Cyber Security", href: "/solutions/cyber-security-service" },
 ];
 
 const resourceLinks = [
@@ -25,7 +25,7 @@ const resourceLinks = [
   { label: "Webinars", href: "/webinars" },
   // { label: "News Room", href: "/newsroom" },
 ];
-  
+
 const itemCls =
   "flex items-center gap-2 w-full px-3.5 py-2.5 rounded-lg text-[13.5px] font-medium text-gray-700 \
    hover:text-[#1c4584] hover:bg-[#1c4584]/6 transition-colors duration-150 group";
@@ -131,11 +131,10 @@ export default function HeaderMenu({
 
       <Link
         href={internalHref("/faborchestrator")}
-        className={`relative whitespace-nowrap px-2 min-[1180px]:px-3 py-2 rounded-lg text-[13px] min-[1180px]:text-[14.5px] font-semibold transition-colors duration-150 after:absolute after:bottom-1 after:left-2 after:right-2 after:h-[2px] after:rounded-full after:bg-[#17ace4] after:scale-x-0 after:origin-left after:transition-transform after:duration-200 hover:after:scale-x-100 ${
-          transparent
-            ? "text-white/90 hover:text-white hover:bg-white/10"
-            : "text-[#15356e] hover:text-[#1c4584] hover:bg-[#1c4584]/8"
-        }`}
+        className={`relative whitespace-nowrap px-2 min-[1180px]:px-3 py-2 rounded-lg text-[13px] min-[1180px]:text-[14.5px] font-semibold transition-colors duration-150 after:absolute after:bottom-1 after:left-2 after:right-2 after:h-[2px] after:rounded-full after:bg-[#17ace4] after:scale-x-0 after:origin-left after:transition-transform after:duration-200 hover:after:scale-x-100 ${transparent
+          ? "text-white/90 hover:text-white hover:bg-white/10"
+          : "text-[#15356e] hover:text-[#1c4584] hover:bg-[#1c4584]/8"
+          }`}
       >
         FabOrchestrator AI
       </Link>
@@ -214,9 +213,8 @@ function DesktopDropdownWrapper({
         <ChevronDown
           size={14}
           strokeWidth={2.2}
-          className={`transition-transform duration-200 ${
-            isOpen ? "rotate-180" : ""
-          }`}
+          className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""
+            }`}
         />
       </button>
 
@@ -263,7 +261,7 @@ function MobileAccordion({
   children,
 }: {
   label: string;
-  href?: string;         
+  href?: string;
   isOpen: boolean;
   onToggle: () => void;
   nested?: boolean;
@@ -296,9 +294,8 @@ function MobileAccordion({
               <ChevronDown
                 size={15}
                 strokeWidth={2.2}
-                className={`transition-transform duration-200 ${
-                  isOpen ? "rotate-180" : ""
-                }`}
+                className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""
+                  }`}
               />
             </button>
           </>
@@ -311,9 +308,8 @@ function MobileAccordion({
             <ChevronDown
               size={15}
               strokeWidth={2.2}
-              className={`transition-transform duration-200 mr-1 ${
-                isOpen ? "rotate-180" : ""
-              }`}
+              className={`transition-transform duration-200 mr-1 ${isOpen ? "rotate-180" : ""
+                }`}
             />
           </button>
         )}

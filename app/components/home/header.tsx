@@ -93,19 +93,16 @@ export default function Header() {
           className="relative z-50 flex h-9 w-9 flex-col items-center justify-center rounded-lg min-[900px]:hidden transition-colors hover:bg-[#1c4584]/8"
         >
           <span
-            className={`absolute h-[2.5px] w-[22px] rounded-full bg-[#15356e] transition-all duration-300 ease-[cubic-bezier(.23,1,.32,1)] ${
-              mobileOpen ? "rotate-45 translate-y-0" : "-translate-y-[6px]"
-            }`}
+            className={`absolute h-[2.5px] w-[22px] rounded-full bg-[#15356e] transition-all duration-300 ease-[cubic-bezier(.23,1,.32,1)] ${mobileOpen ? "rotate-45 translate-y-0" : "-translate-y-[6px]"
+              }`}
           />
           <span
-            className={`absolute h-[2.5px] w-[22px] rounded-full bg-[#15356e] transition-all duration-300 ease-[cubic-bezier(.23,1,.32,1)] ${
-              mobileOpen ? "opacity-0 scale-x-0" : "opacity-100"
-            }`}
+            className={`absolute h-[2.5px] w-[22px] rounded-full bg-[#15356e] transition-all duration-300 ease-[cubic-bezier(.23,1,.32,1)] ${mobileOpen ? "opacity-0 scale-x-0" : "opacity-100"
+              }`}
           />
           <span
-            className={`absolute h-[2.5px] w-[22px] rounded-full bg-[#15356e] transition-all duration-300 ease-[cubic-bezier(.23,1,.32,1)] ${
-              mobileOpen ? "-rotate-45 translate-y-0" : "translate-y-[6px]"
-            }`}
+            className={`absolute h-[2.5px] w-[22px] rounded-full bg-[#15356e] transition-all duration-300 ease-[cubic-bezier(.23,1,.32,1)] ${mobileOpen ? "-rotate-45 translate-y-0" : "translate-y-[6px]"
+              }`}
           />
         </button>
       </div>

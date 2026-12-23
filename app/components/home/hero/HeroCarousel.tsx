@@ -56,7 +56,7 @@ const slides: HeroSlide[] = [
     image: "/assets/images/siemencealliance01.webp",
     video: "/assets/videos/siemens-alliance-hero.mp4",
   },
- 
+
   {
     title: "Purpose Built Manufacturing Accelerators for Opcenter Execution",
     desc: "Extend your MES beyond standard functionality with purpose-built accelerators that improve engineering change management, Shopfloor productivity, quality validation, and operational efficiency—without replacing your existing MES.",
@@ -184,7 +184,7 @@ export default function HeroCarousel() {
           videoEl.currentTime = 0;
         }
         if (!isPaused) {
-          videoEl.play().catch(() => {});
+          videoEl.play().catch(() => { });
         }
       } else {
         videoEl.pause();
@@ -198,7 +198,7 @@ export default function HeroCarousel() {
       if (isPaused) {
         activeVideo.pause();
       } else {
-        activeVideo.play().catch(() => {});
+        activeVideo.play().catch(() => { });
       }
     }
 
@@ -278,9 +278,8 @@ export default function HeroCarousel() {
                       next();
                     }
                   }}
-                  className={`hero-carousel__image ${slide.imageClassName ?? ""} absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out ${
-                    i === index ? "opacity-100 z-10" : "opacity-0 z-0"
-                  }`}
+                  className={`hero-carousel__image ${slide.imageClassName ?? ""} absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out ${i === index ? "opacity-100 z-10" : "opacity-0 z-0"
+                    }`}
                 />
               );
             }
@@ -306,14 +305,14 @@ export default function HeroCarousel() {
         </div>
 
         <div
-          className={`relative z-30 w-full px-4 transition-opacity duration-500 sm:px-10 md:px-16 lg:px-28 ${fade ? "opacity-100" : "opacity-0"
+          className={`relative z-30 w-full px-4 transition-opacity duration-500 sm:px-8 md:px-10 lg:px-14 ${fade ? "opacity-100" : "opacity-0"
             }`}
         >
           <div className={contentShellClassName}>
             <h1 className={titleClassName}>{renderSlideTitle(activeSlide)}</h1>
 
             {activeSlide.subtitle && (
-              <p className="mb-2 text-lg font-bold tracking-wide text-white sm:mb-3 sm:text-xl md:text-2xl">
+              <p className="mb-2 text-lg font-bold tracking-wide text-[#bae6fd] sm:mb-3 sm:text-xl md:text-2xl">
                 {activeSlide.subtitle.split("\n").map((line, lineIndex) => (
                   <span key={lineIndex} className="block">
                     {line}
