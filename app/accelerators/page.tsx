@@ -1,4 +1,4 @@
-import HeroSection from "../components/HeroSection";
+import AcceleratorHero from "./AcceleratorHero";
 import "./accelerator.scss";
 import CTASection from "../components/CTASection";
 import AcceleratorPortfolioSection from "../components/AcceleratorPortfolioSection";
@@ -127,16 +127,7 @@ const outcomeTiles = [
 export default function EcoAccelerator() {
   return (
     <>
-      <HeroSection
-        title="Purpose Built Manufacturing Accelerators"
-        description="Extend your MES beyond standard functionality with purpose-built accelerators that improve engineering change management, Shop Floor productivity, quality validation, and operational efficiency—without replacing your existing MES."
-        image="/assets/images/athena-accelerators-poster.webp"
-        align="left"
-        buttonText="Explore Our Accelerators"
-        buttonLink="#accelerator-portfolio"
-        secondaryButtonText="Request a Demo"
-        secondaryButtonLink="/athena-accelerator-get-a-demo"
-      />
+      <AcceleratorHero />
 
       <section className="why-athena">
         <div className="container">

@@ -685,12 +685,15 @@ export default function FabOrchestratorClient() {
       <HeroSection
         title="Manufacturing Intelligence Orchestrated by AI."
         description="FabOrchestrator.AI brings AI-powered intelligence into the heart of manufacturing—combining Athena's deep MES expertise, manufacturing context, proven accelerators, and AI agents to help teams make faster decisions, solve problems faster, and deliver more with less effort."
-        image="/assets/images/Faborchestratorai-banner.webp"
+        image="/assets/images/faborchestrator-banner.jpg"
         align="left"
         buttonText="Explore FabOrchestrator.AI"
         buttonLink="#product-intro"
         secondaryButtonText="Talk to an Expert"
         secondaryButtonLink="#demo-form"
+        sectionClassName="mt-[72px] !min-h-[360px] sm:!min-h-[400px] md:!min-h-0 md:aspect-[3/1] bg-[#020a24]"
+        imageClassName="object-cover object-right md:object-contain md:object-center"
+        contentClassName="!py-10 sm:!py-12 lg:!py-14"
       />
 
       <section className="fab-product-intro" id="product-intro">

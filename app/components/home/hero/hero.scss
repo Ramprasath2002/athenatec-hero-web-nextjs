@@ -37,12 +37,20 @@
   transform: scale(1.015);
 }
 
+.hero-carousel__image--contain {
+  @media (min-width: 768px) {
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+  }
+}
+
 .hero-carousel__image--webinar {
   object-position: 62% center;
 }
 
 .hero-carousel__image--siemens-live {
-    object-position: center center;
+  object-position: center center;
   filter: brightness(0.92) saturate(1.05) contrast(1.04);
   transform: scale(1.02);
 }
@@ -63,14 +71,12 @@
 
     &::before {
       width: min(66vw, 920px);
-      background: linear-gradient(
-        92deg,
-        rgba(255, 255, 255, 0.97) 0%,
-        rgba(255, 255, 255, 0.92) 28%,
-        rgba(255, 255, 255, 0.70) 50%,
-        rgba(255, 255, 255, 0.28) 72%,
-        rgba(255, 255, 255, 0) 88%
-      );
+      background: linear-gradient(92deg,
+          rgba(255, 255, 255, 0.97) 0%,
+          rgba(255, 255, 255, 0.92) 28%,
+          rgba(255, 255, 255, 0.70) 50%,
+          rgba(255, 255, 255, 0.28) 72%,
+          rgba(255, 255, 255, 0) 88%);
       filter: blur(8px);
       opacity: 0.98;
       transform: none;
@@ -78,12 +84,10 @@
       @media (max-width: 768px) {
         width: 100%;
         inset: 0;
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.97) 0%,
-          rgba(255, 255, 255, 0.88) 60%,
-          rgba(255, 255, 255, 0.35) 100%
-        );
+        background: linear-gradient(180deg,
+            rgba(255, 255, 255, 0.97) 0%,
+            rgba(255, 255, 255, 0.88) 60%,
+            rgba(255, 255, 255, 0.35) 100%);
       }
     }
 
@@ -146,11 +150,9 @@
 }
 
 .hero-carousel__scrim {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(7, 18, 48, 0.18) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(7, 18, 48, 0.18) 100%);
 }
 
 .hero-carousel__scrim::before {
@@ -158,16 +160,14 @@
   position: absolute;
   inset: -8% auto -8% -12%;
   width: min(78vw, 1080px);
-  background: linear-gradient(
-    96deg,
-    rgba(2, 7, 33, 0.98) 6%,
-    var(--hero-overlay-deep) 24%,
-    rgba(6, 18, 58, 0.84) 42%,
-    rgba(8, 29, 79, 0.56) 58%,
-    rgba(8, 29, 79, 0.24) 70%,
-    rgba(8, 29, 79, 0.08) 79%,
-    rgba(8, 29, 79, 0) 88%
-  );
+  background: linear-gradient(96deg,
+      rgba(2, 7, 33, 0.98) 6%,
+      var(--hero-overlay-deep) 24%,
+      rgba(6, 18, 58, 0.84) 42%,
+      rgba(8, 29, 79, 0.56) 58%,
+      rgba(8, 29, 79, 0.24) 70%,
+      rgba(8, 29, 79, 0.08) 79%,
+      rgba(8, 29, 79, 0) 88%);
   filter: blur(14px);
   opacity: 0.98;
   transform: skewX(-14deg);
@@ -180,48 +180,38 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(
-      circle at 76% 24%,
+    radial-gradient(circle at 76% 24%,
       rgba(255, 255, 255, 0.18) 0%,
-      rgba(255, 255, 255, 0) 24%
-    ),
-    radial-gradient(
-      circle at 30% 72%,
+      rgba(255, 255, 255, 0) 24%),
+    radial-gradient(circle at 30% 72%,
       rgba(23, 172, 228, 0.18) 0%,
-      rgba(23, 172, 228, 0) 30%
-    );
+      rgba(23, 172, 228, 0) 30%);
   pointer-events: none;
 }
 
 .hero-carousel--siemens-live .hero-carousel__scrim::before {
   width: min(70vw, 1080px);
-  background: linear-gradient(
-    96deg,
-    rgba(2, 7, 33, 1) 4%,
-    rgba(2, 7, 33, 0.88) 28%,
-  rgba(5, 18, 54, 0.78) 48%,
-    rgba(8, 29, 79, 0.42) 66%,
-    rgba(8, 29, 79, 0.08) 82%,
-    rgba(8, 29, 79, 0) 92%
-  );
+  background: linear-gradient(96deg,
+      rgba(2, 7, 33, 1) 4%,
+      rgba(2, 7, 33, 0.88) 28%,
+      rgba(5, 18, 54, 0.78) 48%,
+      rgba(8, 29, 79, 0.42) 66%,
+      rgba(8, 29, 79, 0.08) 82%,
+      rgba(8, 29, 79, 0) 92%);
   filter: blur(10px);
   opacity: 1;
 }
 
 .hero-carousel--siemens-live .hero-carousel__scrim::after {
   background:
-    linear-gradient(
-      180deg,
+    linear-gradient(180deg,
       rgba(1, 7, 24, 0) 0%,
       rgba(1, 7, 24, 0) 58%,
       rgba(1, 7, 24, 0.24) 82%,
-      rgba(1, 7, 24, 0.38) 100%
-    ),
-    radial-gradient(
-      circle at 76% 24%,
+      rgba(1, 7, 24, 0.38) 100%),
+    radial-gradient(circle at 76% 24%,
       rgba(255, 255, 255, 0.12) 0%,
-      rgba(255, 255, 255, 0) 22%
-    );
+      rgba(255, 255, 255, 0) 22%);
 }
 
 .hero-carousel__content-shell {
@@ -250,8 +240,8 @@
 .hero-carousel__title {
   max-width: 15ch;
   font-family: "OutfitBold", sans-serif;
-  font-size: clamp(2.2rem, 1.38rem + 1.8vw, 4rem);
-  line-height: 1.08;
+  font-size: 41px;
+  line-height: 43px;
   letter-spacing: 0;
   text-wrap: balance;
   text-shadow: 0 12px 30px rgba(3, 14, 38, 0.42);
@@ -259,14 +249,10 @@
 
 .hero-carousel__title--long {
   max-width: 22ch;
-  font-size: clamp(1.95rem, 1.18rem + 1.45vw, 3.35rem);
-  line-height: 1.05;
 }
 
 .hero-carousel__title--very-long {
   max-width: 28ch;
-  font-size: clamp(1.75rem, 1.02rem + 1.12vw, 2.95rem);
-  line-height: 1.08;
   letter-spacing: 0;
 }
 
@@ -297,7 +283,7 @@
 }
 
 .hero-carousel__siemens-title span {
-   color: #ffffff;
+  color: #ffffff;
   font-family: "OutfitMedium", sans-serif;
 }
 
@@ -321,6 +307,7 @@
     transform: scale(1);
   }
 }
+
 .hero-carousel__desc {
   width: 100%;
   max-width: 34rem;
@@ -427,18 +414,16 @@
   gap: 0.42rem;
   border: 1px solid rgba(23, 172, 228, 0.42);
   border-radius: 8px;
-background:
-  linear-gradient(
-    145deg,
-    rgba(4, 16, 42, 0.92),
-    rgba(3, 30, 72, 0.82)
-  );
+  background:
+    linear-gradient(145deg,
+      rgba(4, 16, 42, 0.92),
+      rgba(3, 30, 72, 0.82));
   padding: clamp(0.78rem, 1.35vw, 1.18rem) clamp(0.95rem, 1.75vw, 1.45rem);
- border: 1px solid rgba(91, 231, 255, 0.3);
+  border: 1px solid rgba(91, 231, 255, 0.3);
 
-box-shadow:
-  0 20px 40px rgba(0, 0, 0, 0.34),
-  0 0 24px rgba(0, 183, 255, 0.12);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.34),
+    0 0 24px rgba(0, 183, 255, 0.12);
   text-align: center;
   text-shadow: 0 8px 20px rgba(3, 14, 38, 0.42);
   backdrop-filter: blur(8px);
@@ -494,12 +479,10 @@ box-shadow:
 .hero-carousel__siemens-event-divider {
   width: 1px;
   min-height: 4.7rem;
-  background: linear-gradient(
-    180deg,
-    rgba(23, 172, 228, 0.15),
-    rgba(23, 172, 228, 0.95),
-    rgba(23, 172, 228, 0.15)
-  );
+  background: linear-gradient(180deg,
+      rgba(23, 172, 228, 0.15),
+      rgba(23, 172, 228, 0.95),
+      rgba(23, 172, 228, 0.15));
 }
 
 .hero-carousel__cta {
@@ -508,11 +491,9 @@ box-shadow:
 }
 
 .cta-btn {
-  background: linear-gradient(
-    35deg,
-    var(--brand-accent),
-    var(--brand-primary)
-  );
+  background: linear-gradient(35deg,
+      var(--brand-accent),
+      var(--brand-primary));
   transition: all 0.35s ease;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   transform: translateY(0);
@@ -530,12 +511,10 @@ box-shadow:
   left: -100%;
   width: 60%;
   height: 100%;
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(255, 255, 255, 0.5),
-    transparent
-  );
+  background: linear-gradient(120deg,
+      transparent,
+      rgba(255, 255, 255, 0.5),
+      transparent);
   transform: skewX(-25deg);
   cursor: pointer;
   transition: left 0.7s ease;
@@ -562,11 +541,9 @@ box-shadow:
   }
 
   .hero-carousel__scrim {
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.06) 0%,
-      rgba(7, 18, 48, 0.22) 100%
-    );
+    background: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.06) 0%,
+        rgba(7, 18, 48, 0.22) 100%);
   }
 
   .hero-carousel__scrim::before {
@@ -578,16 +555,12 @@ box-shadow:
 
   .hero-carousel__scrim::after {
     background:
-      radial-gradient(
-        circle at 78% 20%,
+      radial-gradient(circle at 78% 20%,
         rgba(255, 255, 255, 0.16) 0%,
-        rgba(255, 255, 255, 0) 20%
-      ),
-      radial-gradient(
-        circle at 28% 74%,
+        rgba(255, 255, 255, 0) 20%),
+      radial-gradient(circle at 28% 74%,
         rgba(23, 172, 228, 0.16) 0%,
-        rgba(23, 172, 228, 0) 28%
-      );
+        rgba(23, 172, 228, 0) 28%);
   }
 
   .hero-carousel__title {
@@ -614,13 +587,11 @@ box-shadow:
   }
 }
 
- 
+
 @include mobile {
-   .hero-carousel__scrim {
-    background: linear-gradient(
-      180deg,
-      rgba(5, 16, 46, 0.34) 100%
-    );
+  .hero-carousel__scrim {
+    background: linear-gradient(180deg,
+        rgba(5, 16, 46, 0.34) 100%);
   }
 
   .hero-carousel__scrim::before {
@@ -693,12 +664,10 @@ box-shadow:
     width: 1px;
     min-height: 7rem;
     height: auto;
-    background: linear-gradient(
-      180deg,
-      rgba(23, 172, 228, 0.1),
-      rgba(23, 172, 228, 0.85),
-      rgba(23, 172, 228, 0.1)
-    );
+    background: linear-gradient(180deg,
+        rgba(23, 172, 228, 0.1),
+        rgba(23, 172, 228, 0.85),
+        rgba(23, 172, 228, 0.1));
   }
 
   .hero-carousel__siemens-event-heading,

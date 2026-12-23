@@ -3,7 +3,7 @@ import "./about.scss";
 import { logos } from "../components/ClientLogos";
 import ScrollReveal from "@/app/components/ScrollReveal";
 import CTASection from "@/app/components/CTASection";
-import HeroSection from "@/app/components/HeroSection";
+import AboutHero from "./AboutHero";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
@@ -175,14 +175,7 @@ We will continue to work together with Athena to carry out continuous process im
 
   return (
     <div className="about-page">
-      <HeroSection
-        title="About Us"
-        description="Delivering innovative solutions that drive measurable business growth."
-        image="/assets/images/aboutus.webp"
-        align="center"
-        buttonText="Contact Us"
-        buttonLink="/contact"
-      />
+      <AboutHero />
       <section className="achievements">
         <div className="container">
           <h2 className="section-title">Manufacturing Technology Expertise. Built on Experience</h2>

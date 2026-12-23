@@ -4,7 +4,7 @@ import "./hero.scss";
 import { useEffect, useState, useRef } from "react";
 import { logos } from "@/app/components/ClientLogos";
 import Image from "next/image";
-import { Building2, Globe2, MapPin, UsersRound } from "lucide-react";
+import { Building2, Globe2, MapPin } from "lucide-react";
 
 const statItems = [
   {
@@ -12,13 +12,6 @@ const statItems = [
     value: 2011,
     subtitle: "15+ years experience",
     icon: Building2,
-  },
-  {
-    title: "Team Strength",
-    value: 200,
-    suffix: "+",
-    subtitle: "Industry experts",
-    icon: UsersRound,
   },
   {
     title: "Global HQ",
@@ -83,13 +76,12 @@ export default function HeroSection() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4 lg:gap-4">
+            <div className="mx-auto grid max-w-4xl grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:gap-4">
               {statItems.map((item) => (
                 <MetricCard
                   key={item.title}
                   title={item.title}
                   value={item.value}
-                  suffix={item.suffix}
                   subtitle={item.subtitle}
                   icon={item.icon}
                 />

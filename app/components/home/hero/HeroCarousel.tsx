@@ -5,6 +5,8 @@ import Image from "next/image";
 import {
   ChevronLeft,
   ChevronRight,
+  Pause,
+  Play,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -19,6 +21,7 @@ type HeroSlide = {
   cta: string;
   link?: string;
   image: string;
+  video?: string;
   imageClassName?: string;
 };
 
@@ -51,25 +54,11 @@ const slides: HeroSlide[] = [
     cta: "Siemens Opcenter MES implementation",
     link: "/siemens-opcenter-mes",
     image: "/assets/images/siemencealliance01.webp",
+    video: "/assets/videos/siemens-alliance-hero.mp4",
   },
-  // {
-  //   title: "Athena Announces Strategic Authorised Reseller Partnership with twinzo",
-  //   desc: "Strengthening smart manufacturing visibility and operational intelligence through Twinzo's digital twin platform.",
-  //   cta: "twinzo",
-  //   link: "/critical-manufacturing",
-  //   image: "/assets/images/twinzobanners.webp",
-  // },
-
-// {
-//   id: "agentic-ai-training",
-//   title: "Agentic AI Architect Training Program",
-//   desc: "Master AI Agents, LLMs, RAG, Multi-Agent Systems, and Enterprise AI Architecture through a 15 week industry-focused training program.",
-//   cta: "Register Now",
-//   link: "/agentic-ai-architect-training-program/",
-//   image: "/assets/images/ai1.webp",
-// },
-    {
-    title: "Purpose Built Manufacturing Accelerators",
+ 
+  {
+    title: "Purpose Built Manufacturing Accelerators for Opcenter Execution",
     desc: "Extend your MES beyond standard functionality with purpose-built accelerators that improve engineering change management, Shopfloor productivity, quality validation, and operational efficiency—without replacing your existing MES.",
     cta: "Explore Our Accelerators",
     link: "/accelerators",
@@ -77,11 +66,11 @@ const slides: HeroSlide[] = [
   },
   {
     title: "FabOrchestrator.AI",
-    subtitle: "A Smarter Way to Implement. A Faster Way to Upgrade.",
+    subtitle: "A Smarter Way to Implement.\nA Faster Way to Upgrade.",
     desc: "Harness the power of AI to streamline MES implementations and upgrades, reduce complexity and accelerate your journey towards smarter manufacturing.",
     cta: "FabOrchestrator AI",
     link: "/faborchestrator",
-    image: "/assets/images/Faborchestratorai-banner.webp",
+    image: "/assets/images/faborchestrator-banner.jpg",
   },
   {
     title: "Expertise in MES, PLM, ERP & More",
@@ -112,34 +101,34 @@ const slides: HeroSlide[] = [
   //   link: "/eyelit",
   //   image: "/assets/images/eyelitsbanner.webp",
   // },
- 
+
 ];
 
 export default function HeroCarousel() {
   const [index, setIndex] = useState(0);
   const [fade, setFade] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
   const [renderDeferredSlides, setRenderDeferredSlides] = useState(false);
   const total = slides.length;
   const activeSlide = slides[index];
   const titleVariant = getTitleVariant(activeSlide.title);
-  const contentShellClassName = `hero-carousel__content-shell mx-auto sm:mx-0 ${
-    titleVariant === "very-long"
-        ? "hero-carousel__content-shell--very-wide"
-        : titleVariant === "long"
-          ? "hero-carousel__content-shell--wide"
-          : ""
-  }`;
-  const titleClassName = `hero-carousel__title mb-3 sm:mb-5 ${
-    titleVariant === "very-long"
-        ? "hero-carousel__title--very-long"
-        : titleVariant === "long"
-          ? "hero-carousel__title--long"
-          : ""
-  }`;
+  const contentShellClassName = `hero-carousel__content-shell mx-auto sm:mx-0 ${titleVariant === "very-long"
+    ? "hero-carousel__content-shell--very-wide"
+    : titleVariant === "long"
+      ? "hero-carousel__content-shell--wide"
+      : ""
+    }`;
+  const titleClassName = `hero-carousel__title mb-3 sm:mb-5 ${titleVariant === "very-long"
+    ? "hero-carousel__title--very-long"
+    : titleVariant === "long"
+      ? "hero-carousel__title--long"
+      : ""
+    }`;
 
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
   const isSwiping = useRef(false);
+  const videoRefs = useRef<Record<number, HTMLVideoElement | null>>({});
 
   const changeSlide = (newIndex: number) => {
     setFade(false);
@@ -188,6 +177,35 @@ export default function HeroCarousel() {
   };
 
   useEffect(() => {
+    Object.entries(videoRefs.current).forEach(([slideIdx, videoEl]) => {
+      if (!videoEl) return;
+      if (Number(slideIdx) === index) {
+        if (videoEl.currentTime > 0) {
+          videoEl.currentTime = 0;
+        }
+        if (!isPaused) {
+          videoEl.play().catch(() => {});
+        }
+      } else {
+        videoEl.pause();
+      }
+    });
+  }, [index]);
+
+  useEffect(() => {
+    const activeVideo = videoRefs.current[index];
+    if (activeVideo) {
+      if (isPaused) {
+        activeVideo.pause();
+      } else {
+        activeVideo.play().catch(() => {});
+      }
+    }
+
+    if (isPaused || activeSlide.video) {
+      return;
+    }
+
     const slideInterval =
       activeSlide.id === "portugal-expansion"
         ? PORTUGAL_SLIDE_INTERVAL_MS
@@ -197,7 +215,7 @@ export default function HeroCarousel() {
       changeSlide(index === total - 1 ? 0 : index + 1);
     }, slideInterval);
     return () => clearTimeout(timer);
-  }, [index, total, activeSlide.id]);
+  }, [index, total, isPaused, activeSlide.id, activeSlide.video]);
 
   useEffect(() => {
     const scheduleDeferredImages = () => {
@@ -229,19 +247,43 @@ export default function HeroCarousel() {
   return (
     <>
       <section
-        className={`hero-carousel relative flex min-h-[42dvh] w-full items-center overflow-hidden sm:min-h-[48dvh] md:min-h-[52dvh] lg:min-h-0 lg:flex-1 ${
-          activeSlide.id === "portugal-expansion" ? "hero-carousel--portugal" : ""
-        }`}
+        className={`hero-carousel relative flex min-h-[42dvh] w-full items-center overflow-hidden sm:min-h-[48dvh] md:min-h-[52dvh] lg:min-h-0 lg:flex-1 ${activeSlide.id === "portugal-expansion" ? "hero-carousel--portugal" : ""
+          }`}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
         style={{ touchAction: "pan-y" }}
       >
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-[#020a24]">
           {slides.map((slide, i) => {
             const shouldRender = i === 0 || i === index || renderDeferredSlides;
 
             if (!shouldRender) return null;
+
+            if (slide.video) {
+              return (
+                <video
+                  key={i}
+                  ref={(el) => {
+                    videoRefs.current[i] = el;
+                  }}
+                  src={slide.video}
+                  poster={slide.image}
+                  autoPlay={i === index}
+                  muted
+                  playsInline
+                  preload="auto"
+                  onEnded={() => {
+                    if (i === index) {
+                      next();
+                    }
+                  }}
+                  className={`hero-carousel__image ${slide.imageClassName ?? ""} absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out ${
+                    i === index ? "opacity-100 z-10" : "opacity-0 z-0"
+                  }`}
+                />
+              );
+            }
 
             return (
               <Image
@@ -255,9 +297,8 @@ export default function HeroCarousel() {
                 sizes="100vw"
                 quality={95}
                 unoptimized={slide.id === "portugal-expansion"}
-                className={`hero-carousel__image ${slide.imageClassName ?? ""} object-cover transition-opacity duration-700 ease-in-out ${
-                  i === index ? "opacity-100 z-10" : "opacity-0 z-0"
-                }`}
+                className={`hero-carousel__image ${slide.imageClassName ?? ""} object-cover transition-opacity duration-700 ease-in-out ${i === index ? "opacity-100 z-10" : "opacity-0 z-0"
+                  }`}
               />
             );
           })}
@@ -265,16 +306,19 @@ export default function HeroCarousel() {
         </div>
 
         <div
-          className={`relative z-30 w-full px-4 transition-opacity duration-500 sm:px-10 md:px-16 lg:px-28 ${
-            fade ? "opacity-100" : "opacity-0"
-          }`}
+          className={`relative z-30 w-full px-4 transition-opacity duration-500 sm:px-10 md:px-16 lg:px-28 ${fade ? "opacity-100" : "opacity-0"
+            }`}
         >
           <div className={contentShellClassName}>
             <h1 className={titleClassName}>{renderSlideTitle(activeSlide)}</h1>
 
             {activeSlide.subtitle && (
               <p className="mb-2 text-lg font-bold tracking-wide text-white sm:mb-3 sm:text-xl md:text-2xl">
-                {activeSlide.subtitle}
+                {activeSlide.subtitle.split("\n").map((line, lineIndex) => (
+                  <span key={lineIndex} className="block">
+                    {line}
+                  </span>
+                ))}
               </p>
             )}
 
@@ -304,21 +348,38 @@ export default function HeroCarousel() {
           </div>
         </div>
 
-        <button
-          onClick={prev}
-          aria-label="Previous slide"
-          className="absolute left-2 top-1/2 z-40 hidden h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/50 text-white shadow-lg backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:border-white/40 hover:bg-black/70 sm:left-4 sm:h-11 sm:w-11 md:flex"
-        >
-          <ChevronLeft size={20} strokeWidth={2.2} />
-        </button>
+        <div className="hero-carousel__controls absolute bottom-4 right-4 z-40 inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-white/90 px-2 py-1.5 shadow-[0_10px_28px_rgba(21,53,110,0.28)] backdrop-blur-md sm:bottom-6 sm:right-8">
+          <button
+            type="button"
+            onClick={prev}
+            aria-label="Previous slide"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#1c4584] transition-colors duration-200 hover:bg-[#17ace4]/15 hover:text-[#15356e]"
+          >
+            <ChevronLeft size={18} strokeWidth={2.4} />
+          </button>
 
-        <button
-          onClick={next}
-          aria-label="Next slide"
-          className="absolute right-2 top-1/2 z-40 hidden h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/50 text-white shadow-lg backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:border-white/40 hover:bg-black/70 sm:right-4 sm:h-11 sm:w-11 md:flex"
-        >
-          <ChevronRight size={20} strokeWidth={2.2} />
-        </button>
+          <button
+            type="button"
+            onClick={() => setIsPaused((current) => !current)}
+            aria-label={isPaused ? "Play slider" : "Pause slider"}
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-[#1c4584] to-[#17ace4] text-white shadow-[0_4px_12px_rgba(23,172,228,0.4)] transition-all duration-200 hover:brightness-110"
+          >
+            {isPaused ? (
+              <Play size={15} strokeWidth={2.4} className="translate-x-0.5" />
+            ) : (
+              <Pause size={15} strokeWidth={2.4} />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Next slide"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#1c4584] transition-colors duration-200 hover:bg-[#17ace4]/15 hover:text-[#15356e]"
+          >
+            <ChevronRight size={18} strokeWidth={2.4} />
+          </button>
+        </div>
 
         <div className="hero-carousel__dots absolute bottom-4 left-1/2 z-40 flex -translate-x-1/2 gap-2 sm:bottom-6 sm:gap-3">
           {slides.map((_, i) => (
@@ -326,11 +387,10 @@ export default function HeroCarousel() {
               key={i}
               onClick={() => changeSlide(i)}
               aria-label={`Go to slide ${i + 1}`}
-              className={`cursor-pointer rounded-full transition-all duration-300 ${
-                i === index
-                  ? "h-2.5 w-6 bg-white shadow-[0_0_6px_rgba(255,255,255,0.7)] sm:w-7"
-                  : "h-2.5 w-2.5 bg-white/40 hover:bg-white/70"
-              }`}
+              className={`cursor-pointer rounded-full transition-all duration-300 ${i === index
+                ? "h-2.5 w-6 bg-white shadow-[0_0_6px_rgba(255,255,255,0.7)] sm:w-7"
+                : "h-2.5 w-2.5 bg-white/40 hover:bg-white/70"
+                }`}
             />
           ))}
         </div>

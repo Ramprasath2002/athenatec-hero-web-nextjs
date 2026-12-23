@@ -2,7 +2,7 @@ import Image from "next/image";
 import "./siemens.scss";
 import ScrollReveal from "@/app/components/ScrollReveal";
 import CTASection from "@/app/components/CTASection";
-import HeroSection from "@/app/components/HeroSection";
+import SiemensHero from "./SiemensHero";
 import AcceleratorPortfolioSection from "@/app/components/AcceleratorPortfolioSection";
 import SiemensEnterpriseSections from "./SiemensEnterpriseSections";
 import CaseStudiesSection from "@/app/components/CaseStudiesSection";
@@ -299,16 +299,8 @@ export default function SiemensOpcenter() {
     <main>
       <StructuredData data={seoSchema} id="siemens-opcenter-seo-schema" />
 
-      <HeroSection
-        title="Siemens Opcenter MES Implementation Services"
-        description="Implementation, upgrades, integrations, testing, training, and hypercare for Siemens Opcenter MES in complex manufacturing environments."
-        image="/assets/images/siemencealliance02.webp"
-        buttonText="Discuss a Siemens Opcenter MES project"
-        buttonLink="/contact"
-        sectionClassName="mt-[72px] !min-h-[360px] sm:!min-h-[420px] lg:!min-h-[460px] bg-[#020a24]"
-        imageClassName="object-cover object-right md:object-center"
-      />
- <section className="partner-section">
+      <SiemensHero />
+      <section className="partner-section">
         <div className="container">
           <h2 className="section-title">Siemens Opcenter MES alliance partner</h2>
 
