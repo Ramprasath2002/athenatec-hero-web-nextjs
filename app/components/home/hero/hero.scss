@@ -237,6 +237,22 @@
   transform: none;
 }
 
+.hero-carousel__popup-card {
+  opacity: 0;
+  animation: heroPopupIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes heroPopupIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .hero-carousel__title {
   max-width: 15ch;
   font-family: "OutfitBold", sans-serif;
