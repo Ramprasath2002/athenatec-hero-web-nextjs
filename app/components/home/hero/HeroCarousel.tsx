@@ -324,7 +324,7 @@ export default function HeroCarousel() {
             </h1>
 
             {activeSlide.subtitle && (
-              <p className="mb-2 text-lg font-bold tracking-wide text-[#56a4f5] sm:mb-3 sm:text-xl md:text-2xl">
+              <p className="mb-2 text-lg font-bold tracking-wide text-white sm:mb-3 sm:text-xl md:text-2xl">
                 {activeSlide.subtitle.split("\n").map((line, lineIndex) => (
                   <span key={lineIndex} className="block">
                     {line}

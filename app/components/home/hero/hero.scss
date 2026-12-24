@@ -195,10 +195,16 @@
 .hero-carousel__content-shell {
   position: relative;
   color: #fff;
-  width: 100%;
+  width: fit-content;
   min-width: 0;
-  max-width: min(100%, 620px);
-  padding-inline-end: clamp(1rem, 0.8rem + 0.45vw, 1.3rem);
+  max-width: min(100%, 560px);
+  padding: clamp(1.15rem, 2vw, 1.6rem);
+  border-radius: 18px;
+  background: rgba(4, 18, 48, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 28px rgba(2, 10, 36, 0.24);
 }
 
 .hero-carousel__content-shell--wide {
@@ -293,9 +299,9 @@
   font-family: "OutfitMedium", sans-serif;
   font-size: clamp(1rem, 0.88rem + 0.42vw, 1.3rem);
   line-height: 1.62;
-  color: #17ace4;
+  color: #ffffff;
   text-shadow: none;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .hero-carousel__desc--siemens {
