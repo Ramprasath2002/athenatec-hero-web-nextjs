@@ -23,6 +23,7 @@ type HeroSlide = {
   image: string;
   video?: string;
   imageClassName?: string;
+  hideScrim?: boolean;
 };
 
 function getTitleVariant(title: string) {
@@ -42,8 +43,8 @@ function getTitleVariant(title: string) {
 
 const slides: HeroSlide[] = [
   {
-    title: "Digitizing the Manufacturing Enterprise Since 2011",
-    desc: "Leveraging deep expertise to enhance partnerships and drive long-term manufacturing success.",
+    title: "Digitizing Manufacturing Since 2011.\nAccelerating It with AI.",
+    desc: "Athena combines deep manufacturing domain expertise, proven digital transformation capabilities, and next-generation AI solutions to build smarter factories, accelerate innovation, and drive operational excellence.",
     cta: "Discuss your manufacturing roadmap",
     link: "/contact",
     image: "/assets/images/DME.webp",
@@ -55,6 +56,7 @@ const slides: HeroSlide[] = [
     link: "/siemens-opcenter-mes",
     image: "/assets/images/siemencealliance01.webp",
     video: "/assets/videos/siemens-alliance-hero.mp4",
+    hideScrim: true,
   },
 
   {
@@ -78,7 +80,7 @@ const slides: HeroSlide[] = [
     desc: "Specialized in MES, PLM, ERP, CMMS, and smart factory analytics.",
     cta: "Explore MES consulting services",
     link: "/solutions/mes",
-    image: "/assets/images/mes-plm-erp-slide.jpg",
+    image: "/assets/images/mes-plm-erp-banner.webp",
   },
   {
     title: "About Us",
@@ -86,6 +88,7 @@ const slides: HeroSlide[] = [
     cta: "Meet our manufacturing experts",
     link: "/about",
     image: "/assets/images/aboutus-slide.jpg",
+    hideScrim: true,
   },
 
   // {
@@ -302,18 +305,26 @@ export default function HeroCarousel() {
               />
             );
           })}
-          <div className="hero-carousel__scrim absolute inset-0 z-20" />
+          {!activeSlide.hideScrim && (
+            <div className="hero-carousel__scrim absolute inset-0 z-20" />
+          )}
         </div>
 
         <div
           className={`relative z-30 w-full px-4 transition-opacity duration-500 sm:px-8 md:px-10 lg:px-14 ${fade ? "opacity-100" : "opacity-0"
             }`}
         >
-          <div className={contentShellClassName}>
-            <h1 className={titleClassName}>{renderSlideTitle(activeSlide)}</h1>
+          <div
+            className={`${contentShellClassName} ${
+              activeSlide.title.includes("\n") ? "!max-w-[740px]" : ""
+            }`}
+          >
+            <h1 className={`${titleClassName} ${activeSlide.title.includes("\n") ? "!max-w-none" : ""}`}>
+              {renderSlideTitle(activeSlide)}
+            </h1>
 
             {activeSlide.subtitle && (
-              <p className="mb-2 text-lg font-bold tracking-wide text-white drop-shadow-[0_2px_8px_rgba(2,10,36,0.65)] sm:mb-3 sm:text-xl md:text-2xl">
+              <p className="mb-2 text-lg font-bold tracking-wide text-[#56a4f5] sm:mb-3 sm:text-xl md:text-2xl">
                 {activeSlide.subtitle.split("\n").map((line, lineIndex) => (
                   <span key={lineIndex} className="block">
                     {line}
@@ -330,7 +341,7 @@ export default function HeroCarousel() {
                   href={activeSlide.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hero-carousel__cta cta-btn relative inline-flex cursor-pointer overflow-hidden rounded-xl px-5 py-2.5 text-sm font-semibold text-white sm:px-7 sm:py-3 sm:text-base md:px-8"
+                  className="hero-carousel__cta cta-btn relative inline-flex cursor-pointer overflow-hidden rounded-full px-5 py-2.5 text-sm font-semibold text-white sm:px-7 sm:py-3 sm:text-base md:px-8"
                 >
                   <span className="relative z-10">{activeSlide.cta}</span>
                   <span className="shine" />
@@ -338,7 +349,7 @@ export default function HeroCarousel() {
               ) : (
                 <Link
                   href={activeSlide.link}
-                  className="hero-carousel__cta cta-btn relative inline-flex cursor-pointer overflow-hidden rounded-xl px-5 py-2.5 text-sm font-semibold text-white sm:px-7 sm:py-3 sm:text-base md:px-8"
+                  className="hero-carousel__cta cta-btn relative inline-flex cursor-pointer overflow-hidden rounded-full px-5 py-2.5 text-sm font-semibold text-white sm:px-7 sm:py-3 sm:text-base md:px-8"
                 >
                   <span className="relative z-10">{activeSlide.cta}</span>
                   <span className="shine" />
@@ -408,15 +419,19 @@ function renderSlideTitle(slide: HeroSlide) {
     );
   }
 
-  return slide.title.split(/(Faborchestrator(?:\.AI)?)/gi).map((part, i) =>
-    part.toLowerCase().startsWith("faborchestrator") ? (
-      <span key={i} style={{ color: "#f5c718" }}>
-        {part}
-      </span>
-    ) : (
-      part
-    ),
-  );
+  return slide.title.split("\n").map((line, lineIdx) => (
+    <span key={lineIdx} className="block">
+      {line.split(/(Faborchestrator(?:\.AI)?)/gi).map((part, i) =>
+        part.toLowerCase().startsWith("faborchestrator") ? (
+          <span key={i} style={{ color: "#f5c718" }}>
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </span>
+  ));
 }
 
 function renderSlideDescription(slide: HeroSlide) {
