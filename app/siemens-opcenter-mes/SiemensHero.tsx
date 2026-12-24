@@ -26,7 +26,7 @@ export default function SiemensHero() {
     <section className="relative mt-[72px] flex min-h-[58vh] w-full items-center overflow-hidden bg-[#020a24] text-white sm:min-h-[70vh] lg:min-h-[calc(100vh-72px)]">
       <video
         ref={videoRef}
-        src="/assets/videos/siemens-alliance-hero.mp4"
+        src="/assets/videos/siemens-hero-slider.mp4"
         poster="/assets/images/siemencealliance02.webp"
         autoPlay
         loop

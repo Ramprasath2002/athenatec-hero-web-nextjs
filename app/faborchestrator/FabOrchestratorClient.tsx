@@ -204,8 +204,8 @@ function FabOrchestratorDemoForm({ onSuccess, darkBg = false }: DemoFormProps) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             className={`w-full px-4 py-2.5 rounded-xl text-xs font-medium focus:outline-none transition-all ${darkBg
-                ? "bg-slate-900/90 border border-slate-700 text-white focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
-                : "bg-slate-50 border border-slate-300 text-slate-900 focus:border-[#1c4584] focus:ring-1 focus:ring-[#1c4584]"
+              ? "bg-slate-900/90 border border-slate-700 text-white focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
+              : "bg-slate-50 border border-slate-300 text-slate-900 focus:border-[#1c4584] focus:ring-1 focus:ring-[#1c4584]"
               }`}
           />
         </div>
@@ -221,8 +221,8 @@ function FabOrchestratorDemoForm({ onSuccess, darkBg = false }: DemoFormProps) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className={`w-full px-4 py-2.5 rounded-xl text-xs font-medium focus:outline-none transition-all ${darkBg
-                ? "bg-slate-900/90 border border-slate-700 text-white focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
-                : "bg-slate-50 border border-slate-300 text-slate-900 focus:border-[#1c4584] focus:ring-1 focus:ring-[#1c4584]"
+              ? "bg-slate-900/90 border border-slate-700 text-white focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
+              : "bg-slate-50 border border-slate-300 text-slate-900 focus:border-[#1c4584] focus:ring-1 focus:ring-[#1c4584]"
               }`}
           />
         </div>
@@ -240,8 +240,8 @@ function FabOrchestratorDemoForm({ onSuccess, darkBg = false }: DemoFormProps) {
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             className={`w-full px-4 py-2.5 rounded-xl text-xs font-medium focus:outline-none transition-all ${darkBg
-                ? "bg-slate-900/90 border border-slate-700 text-white focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
-                : "bg-slate-50 border border-slate-300 text-slate-900 focus:border-[#1c4584] focus:ring-1 focus:ring-[#1c4584]"
+              ? "bg-slate-900/90 border border-slate-700 text-white focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
+              : "bg-slate-50 border border-slate-300 text-slate-900 focus:border-[#1c4584] focus:ring-1 focus:ring-[#1c4584]"
               }`}
           />
         </div>
@@ -254,8 +254,8 @@ function FabOrchestratorDemoForm({ onSuccess, darkBg = false }: DemoFormProps) {
             value={role}
             onChange={(e) => setRole(e.target.value)}
             className={`w-full px-4 py-2.5 rounded-xl text-xs font-medium focus:outline-none transition-all ${darkBg
-                ? "bg-slate-900/90 border border-slate-700 text-white focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
-                : "bg-slate-50 border border-slate-300 text-slate-900 focus:border-[#1c4584] focus:ring-1 focus:ring-[#1c4584]"
+              ? "bg-slate-900/90 border border-slate-700 text-white focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
+              : "bg-slate-50 border border-slate-300 text-slate-900 focus:border-[#1c4584] focus:ring-1 focus:ring-[#1c4584]"
               }`}
           >
             <option value="MES Solution Architect">MES Solution Architect</option>
@@ -275,8 +275,8 @@ function FabOrchestratorDemoForm({ onSuccess, darkBg = false }: DemoFormProps) {
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
           className={`w-full px-4 py-2.5 rounded-xl text-xs font-medium focus:outline-none transition-all ${darkBg
-              ? "bg-slate-900/90 border border-slate-700 text-white focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
-              : "bg-slate-50 border border-slate-300 text-slate-900 focus:border-[#1c4584] focus:ring-1 focus:ring-[#1c4584]"
+            ? "bg-slate-900/90 border border-slate-700 text-white focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
+            : "bg-slate-50 border border-slate-300 text-slate-900 focus:border-[#1c4584] focus:ring-1 focus:ring-[#1c4584]"
             }`}
         >
           <option value="FabOrchestrator.AI Platform Overview">FabOrchestrator.AI Platform Overview</option>
@@ -297,8 +297,8 @@ function FabOrchestratorDemoForm({ onSuccess, darkBg = false }: DemoFormProps) {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           className={`w-full px-4 py-2.5 rounded-xl text-xs font-medium focus:outline-none transition-all ${darkBg
-              ? "bg-slate-900/90 border border-slate-700 text-white focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
-              : "bg-slate-50 border border-slate-300 text-slate-900 focus:border-[#1c4584] focus:ring-1 focus:ring-[#1c4584]"
+            ? "bg-slate-900/90 border border-slate-700 text-white focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
+            : "bg-slate-50 border border-slate-300 text-slate-900 focus:border-[#1c4584] focus:ring-1 focus:ring-[#1c4584]"
             }`}
         />
       </div>
@@ -321,8 +321,8 @@ function FabOrchestratorDemoForm({ onSuccess, darkBg = false }: DemoFormProps) {
         type="submit"
         disabled={submitting}
         className={`w-full py-3.5 rounded-xl font-bold transition-all text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg ${darkBg
-            ? "bg-cyan-400 hover:bg-cyan-300 text-slate-900"
-            : "bg-[#1c4584] hover:bg-[#153566] text-white"
+          ? "bg-cyan-400 hover:bg-cyan-300 text-slate-900"
+          : "bg-[#1c4584] hover:bg-[#153566] text-white"
           }`}
       >
         {submitting ? (
@@ -503,31 +503,31 @@ const manufacturingKnowledge = [
 
 const journeySteps = [
   {
-   
+
     title: "Customer Problems",
     desc: "Real manufacturing challenges across complex production environments",
     icon: Factory,
   },
   {
-  
+
     title: "Athena MES Expertise",
     desc: "Years of manufacturing knowledge solving engineering, operations, quality challenges",
     icon: Award,
   },
   {
-   
+
     title: "Accelerators & Use Cases",
     desc: "Repeatable proven solutions built from recurring patterns",
     icon: Rocket,
   },
   {
-  
+
     title: "AI Empowerment",
     desc: "Context + intelligence + reasoning powering the next evolution",
     icon: Brain,
   },
   {
-   
+
     title: "FabOrchestrator.AI",
     desc: "Manufacturing intelligence, orchestrated by AI",
     icon: Sparkles,
@@ -1029,7 +1029,7 @@ export default function FabOrchestratorClient() {
         </div>
       </section>
 
-       <section className="fab-proven">
+      <section className="fab-proven">
         <div className="fab-container">
           <ScrollReveal>
             <div className="proven-header">

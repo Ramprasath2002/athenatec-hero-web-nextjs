@@ -5,22 +5,13 @@ import Image from "next/image";
 import {
   ChevronLeft,
   ChevronRight,
-  Database,
-  FileDiff,
   Pause,
   Play,
-  Smartphone,
-  Terminal,
 } from "lucide-react";
 import Link from "next/link";
 
 const DEFAULT_SLIDE_INTERVAL_MS = 5000;
 const PORTUGAL_SLIDE_INTERVAL_MS = 13000;
-
-type HeroSlideHighlight = {
-  title: string;
-  icon: "eco" | "migrator" | "scripting" | "mobility";
-};
 
 type HeroSlide = {
   id?: string;
@@ -32,7 +23,6 @@ type HeroSlide = {
   image: string;
   video?: string;
   imageClassName?: string;
-  highlights?: HeroSlideHighlight[];
 };
 
 function getTitleVariant(title: string) {
@@ -66,19 +56,14 @@ const slides: HeroSlide[] = [
     image: "/assets/images/siemencealliance01.webp",
     video: "/assets/videos/siemens-alliance-hero.mp4",
   },
- 
+
   {
     title: "Purpose Built Manufacturing Accelerators for Opcenter Execution",
     desc: "Extend your MES beyond standard functionality with purpose-built accelerators that improve engineering change management, Shopfloor productivity, quality validation, and operational efficiency—without replacing your existing MES.",
     cta: "Explore Our Accelerators",
     link: "/accelerators",
     image: "/assets/images/AMA.webp",
-    highlights: [
-      { title: "ECO Redliner", icon: "eco" },
-      { title: "Master Data Migrator", icon: "migrator" },
-      { title: "Automation Scripting Tool", icon: "scripting" },
-      { title: "Shop Floor Mobility Accelerator", icon: "mobility" },
-    ],
+    video: "/assets/videos/accelerator-slider.mp4",
   },
   {
     title: "FabOrchestrator.AI",
@@ -93,14 +78,14 @@ const slides: HeroSlide[] = [
     desc: "Specialized in MES, PLM, ERP, CMMS, and smart factory analytics.",
     cta: "Explore MES consulting services",
     link: "/solutions/mes",
-    image: "/assets/images/mlsandpls.webp",
+    image: "/assets/images/mes-plm-erp-slide.jpg",
   },
   {
     title: "About Us",
     desc: "Athena is an Industry 4.0 Enterprise Manufacturing Solutions provider, assisting companies and driving their Industry 4.0 roadmap, centered on Digital Transformation.",
     cta: "Meet our manufacturing experts",
     link: "/about",
-    image: "/assets/images/aboutus.webp",
+    image: "/assets/images/aboutus-slide.jpg",
   },
 
   // {
@@ -200,7 +185,7 @@ export default function HeroCarousel() {
           videoEl.currentTime = 0;
         }
         if (!isPaused) {
-          videoEl.play().catch(() => {});
+          videoEl.play().catch(() => { });
         }
       } else {
         videoEl.pause();
@@ -214,7 +199,7 @@ export default function HeroCarousel() {
       if (isPaused) {
         activeVideo.pause();
       } else {
-        activeVideo.play().catch(() => {});
+        activeVideo.play().catch(() => { });
       }
     }
 
@@ -294,9 +279,8 @@ export default function HeroCarousel() {
                       next();
                     }
                   }}
-                  className={`hero-carousel__image ${slide.imageClassName ?? ""} absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out ${
-                    i === index ? "opacity-100 z-10" : "opacity-0 z-0"
-                  }`}
+                  className={`hero-carousel__image ${slide.imageClassName ?? ""} absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out ${i === index ? "opacity-100 z-10" : "opacity-0 z-0"
+                    }`}
                 />
               );
             }
@@ -322,14 +306,14 @@ export default function HeroCarousel() {
         </div>
 
         <div
-          className={`relative z-30 flex w-full flex-col gap-6 px-4 transition-opacity duration-500 sm:px-8 md:px-10 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-14 ${fade ? "opacity-100" : "opacity-0"
+          className={`relative z-30 w-full px-4 transition-opacity duration-500 sm:px-8 md:px-10 lg:px-14 ${fade ? "opacity-100" : "opacity-0"
             }`}
         >
           <div className={contentShellClassName}>
             <h1 className={titleClassName}>{renderSlideTitle(activeSlide)}</h1>
 
             {activeSlide.subtitle && (
-              <p className="mb-2 text-lg font-bold tracking-wide text-[#bae6fd] sm:mb-3 sm:text-xl md:text-2xl">
+              <p className="mb-2 text-lg font-bold tracking-wide text-white drop-shadow-[0_2px_8px_rgba(2,10,36,0.65)] sm:mb-3 sm:text-xl md:text-2xl">
                 {activeSlide.subtitle.split("\n").map((line, lineIndex) => (
                   <span key={lineIndex} className="block">
                     {line}
@@ -362,38 +346,6 @@ export default function HeroCarousel() {
               )
             ) : null}
           </div>
-
-          {activeSlide.highlights && activeSlide.highlights.length > 0 && (
-            <div className="hidden w-full max-w-[520px] shrink-0 grid-cols-2 gap-4 md:grid lg:mr-8 lg:max-w-[560px] lg:gap-5 xl:mr-12">
-              {activeSlide.highlights.map((item, highlightIdx) => {
-                const Icon =
-                  item.icon === "eco"
-                    ? FileDiff
-                    : item.icon === "migrator"
-                      ? Database
-                      : item.icon === "scripting"
-                        ? Terminal
-                        : Smartphone;
-
-                return (
-                  <Link
-                    key={`${index}-${item.title}`}
-                    href={activeSlide.link ?? "/accelerators"}
-                    style={{ animationDelay: `${140 + highlightIdx * 120}ms` }}
-                    className="hero-carousel__popup-card group relative flex items-center gap-3.5 overflow-hidden rounded-xl border border-[#17ace4]/40 bg-[linear-gradient(135deg,rgba(6,24,60,0.84),rgba(4,16,42,0.74))] px-5 py-4.5 text-left shadow-[0_14px_32px_rgba(2,10,36,0.48)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#38bdf8] hover:shadow-[0_16px_36px_rgba(23,172,228,0.32)] sm:py-5"
-                  >
-                    <span className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#38bdf8]/65 to-transparent" />
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#17ace4]/25 to-[#1c4584]/55 text-[#38bdf8] ring-1 ring-[#17ace4]/40 shadow-[0_0_16px_rgba(23,172,228,0.22)] transition-all duration-300 group-hover:from-[#17ace4] group-hover:to-[#1c4584] group-hover:text-white group-hover:shadow-[0_0_22px_rgba(23,172,228,0.5)]">
-                      <Icon size={20} strokeWidth={2.1} />
-                    </span>
-                    <span className="text-base font-semibold leading-snug text-white transition-colors duration-200 group-hover:text-[#bae6fd] sm:text-[17px]">
-                      {item.title}
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-          )}
         </div>
 
         <div className="hero-carousel__controls absolute bottom-4 right-4 z-40 inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-white/90 px-2 py-1.5 shadow-[0_10px_28px_rgba(21,53,110,0.28)] backdrop-blur-md sm:bottom-6 sm:right-8">
